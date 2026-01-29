@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.simpleapigetter.SimpleAPIGetterController">
+   <children>
+      <Label layoutX="27.0" layoutY="28.0" text="URL: " />
+      <Label layoutX="27.0" layoutY="55.0" text="Authoriization Key:" />
+      <TextField fx:id="apiURL" layoutX="139.0" layoutY="24.0" onAction="#getJSON" prefHeight="26.0" prefWidth="439.0" promptText="your URL" />
+      <TextField fx:id="apiKey" layoutX="139.0" layoutY="51.0" onAction="#getJSON" prefHeight="26.0" prefWidth="439.0" promptText="your optional API Key" />
+      <TextArea fx:id="apiJSON" layoutX="28.0" layoutY="84.0" prefHeight="296.0" prefWidth="548.0" wrapText="true" />
+   </children>
+</Pane>
