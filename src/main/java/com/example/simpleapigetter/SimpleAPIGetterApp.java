@@ -12,7 +12,7 @@ public class SimpleAPIGetterApp extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(SimpleAPIGetterApp.class.getResource("SimpleAPIGetterView.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 600, 400);
-        stage.setTitle("Hello!");
+        stage.setTitle("URL to JSON String");
         stage.setScene(scene);
         stage.show();
     }

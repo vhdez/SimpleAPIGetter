@@ -23,30 +23,32 @@ public class SimpleAPIGetterController {
         String urlString = apiURL.getText();
         String apiKeyString = apiKey.getText();
         try {
+            // URL to JSON String
             URL url = new URL(urlString);
-            // Sending get request
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             if (apiKeyString != null) {
                 conn.setRequestProperty("Authorization", apiKeyString);
             }
             conn.setRequestProperty("Content-Type", "application/json");
             conn.setRequestMethod("GET");
-
             BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
-            String output;
-            while ((output = in.readLine()) != null) {
-                ObjectMapper objectMapper = new ObjectMapper();
-                Object jsonObject = objectMapper.readValue(output, Object.class);
-                String prettyJson = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(jsonObject);
-                apiJSON.setText(prettyJson);
-                //apiJSON.setText(output);
+            String inRead = in.readLine();
+            String inTotal = "";
+            while (inRead != null) {
+                inTotal = inTotal + inRead;
+                inRead = in.readLine();
             }
             in.close();
+
+            // JSON String to pretty JSON String
+            ObjectMapper objectMapper = new ObjectMapper();
+            Object jsonObject = objectMapper.readValue(inTotal, Object.class);
+            String prettyJson = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(jsonObject);
+
+            // display the JSON String
+            apiJSON.setText(prettyJson);
         } catch (Exception ex) {
-            apiJSON.setText(ex.toString());
+            System.out.println("EXCEPTION: " + ex);
         }
-
     }
-
-
 }
